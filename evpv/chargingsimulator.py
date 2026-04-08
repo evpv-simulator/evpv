@@ -202,12 +202,18 @@ class ChargingSimulator:
                 raise TypeError(f"Each 'power_options_kW' entry in '{key}' must be a list of [power_level, share].")
             
             # Check that the sum of the shares in power_options is exactly 1
-            if sum(option[1] for option in power_options) != 1:
-                raise ValueError(f"The sum of shares in 'power_options_kW' for '{key}' must be exactly 1.")
+            power_sum = sum(option[1] for option in power_options)
+
+            if not np.isclose(power_sum, 1.0, atol=1e-9):
+                raise ValueError(
+                    f"The sum of shares in 'power_options_kW' for '{key}' must be 1 (got {power_sum:.12f})."
+                )
             
         # Final check that total share is equal to 1
-        if total_share != 1:
-            raise ValueError("The sum of 'share' values across all keys must be exactly 1.")
+        if not np.isclose(total_share, 1.0, atol=1e-9):
+            raise ValueError(
+                f"The sum of 'share' values across all keys must be 1 (got {total_share:.12f})."
+            )
         
         # If all checks pass, set the value
         self._scenario = value
