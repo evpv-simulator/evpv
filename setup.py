@@ -19,7 +19,7 @@ setup(
         "geopandas==0.14.2",
         "geopy==2.4.1",
         "numpy==2.2.5",
-        "openrouteservice==2.3.3",
+        "openrouteservice==2.4.0",
         "pandas==2.2.2",
         "pvlib==0.11.0",
         "pyproj==3.7.1",
