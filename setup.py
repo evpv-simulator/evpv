@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="evpv",          
-    version=1.1,                  
+    version=1.2,                  
     description="A modelling tool to calculate the spatio-temporal charging needs of electric vehicles and the potential for solar-based charging",
     packages=find_packages(),
     long_description="README.md",
